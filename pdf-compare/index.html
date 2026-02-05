@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDF Compare — 100% Local, No Cloud</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>PDF Compare</h1>
+      <div class="privacy-badge" role="status" aria-live="polite">
+        <span class="privacy-icon" aria-hidden="true">🔒</span>
+        <strong>100% local.</strong> Your files never leave this device. No uploads, no cloud, no backups.
+      </div>
+    </header>
+
+    <section class="upload-section">
+      <div class="file-input-group">
+        <label for="pdf-a">
+          <span class="label-text">Document A</span>
+          <span class="file-name" id="name-a">No file chosen</span>
+        </label>
+        <input type="file" id="pdf-a" accept=".pdf" />
+      </div>
+      <div class="file-input-group">
+        <label for="pdf-b">
+          <span class="label-text">Document B</span>
+          <span class="file-name" id="name-b">No file chosen</span>
+        </label>
+        <input type="file" id="pdf-b" accept=".pdf" />
+      </div>
+      <button type="button" id="compare-btn" disabled>Compare</button>
+    </section>
+
+    <div class="view-tabs" role="tablist">
+      <button type="button" role="tab" id="tab-viewer" aria-selected="true">Side by side</button>
+      <button type="button" role="tab" id="tab-diff" aria-selected="false">Text diff</button>
+      <button type="button" role="tab" id="tab-changes" aria-selected="false">Changes list</button>
+      <button type="button" role="tab" id="tab-report" aria-selected="false">Diff report</button>
+    </div>
+
+    <div class="panels-container" id="panels-container">
+    <div id="panel-viewer" class="panel" role="tabpanel">
+      <div class="viewer-container">
+        <div class="viewer-column">
+          <div class="viewer-label">Document A</div>
+          <div class="viewer-wrap viewer-wrap--a">
+            <div class="viewer-page">
+              <canvas id="canvas-a"></canvas>
+              <div class="viewer-overlay viewer-overlay--a" id="overlay-a" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="page-nav">
+            <button type="button" id="prev-a" disabled>Previous</button>
+            <span id="page-info-a">Page — / —</span>
+            <button type="button" id="next-a" disabled>Next</button>
+          </div>
+        </div>
+        <div class="viewer-column">
+          <div class="viewer-label">Document B</div>
+          <div class="viewer-wrap viewer-wrap--b">
+            <div class="viewer-page">
+              <canvas id="canvas-b"></canvas>
+              <div class="viewer-overlay viewer-overlay--b" id="overlay-b" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="page-nav">
+            <button type="button" id="prev-b" disabled>Previous</button>
+            <span id="page-info-b">Page — / —</span>
+            <button type="button" id="next-b" disabled>Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-diff" class="panel hidden" role="tabpanel">
+      <div class="diff-container">
+        <div class="diff-column">
+          <div class="diff-label">Document A (removed / unchanged)</div>
+          <div id="diff-left" class="diff-content"></div>
+        </div>
+        <div class="diff-column">
+          <div class="diff-label">Document B (added / unchanged)</div>
+          <div id="diff-right" class="diff-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-changes" class="panel hidden" role="tabpanel">
+      <div class="changes-list-container">
+        <div id="changes-list" class="changes-list"></div>
+      </div>
+    </div>
+
+    <div id="panel-report" class="panel hidden" role="tabpanel">
+      <div class="report-toolbar">
+        <button type="button" id="export-report">Download report (HTML)</button>
+      </div>
+      <div id="report-content" class="report-content"></div>
+    </div>
+    </div>
+  </div>
+
+  <div id="diff-tooltip" class="diff-tooltip" role="tooltip" aria-live="polite" hidden></div>
+
+  <!-- Libraries: only code is loaded from CDN; your PDF content is never sent anywhere -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/diff_match_patch/20121119/diff_match_patch.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
